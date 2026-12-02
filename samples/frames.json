@@ -1,0 +1,92 @@
+{
+  "device": {
+    "vid": "0x9975",
+    "pid": "0x7000",
+    "interface": "mi_02&col04",
+    "usagePage": "0xFF10",
+    "usage": "0x10",
+    "reportLength": {
+      "input": 64,
+      "output": 64,
+      "feature": 0
+    }
+  },
+  "requestPrefix": "20 11 5D 29 01 00 01 00",
+  "responsePrefix": "20 12",
+  "samples": [
+    {
+      "name": "battery_81",
+      "direction": "read",
+      "command": "0x02",
+      "request": "20 11 5D 29 01 00 01 00 02",
+      "response": "20 12 60 29 01 00 01 00 02 14 30 03 00 00 0C 51 00",
+      "parsed": {
+        "rate": "120Hz",
+        "percent": 81,
+        "state": 0
+      }
+    },
+    {
+      "name": "battery_100",
+      "direction": "read",
+      "command": "0x02",
+      "response": "20 12 68 29 01 00 01 00 02 14 30 03 00 00 00 64 01",
+      "parsed": {
+        "rate": "0Hz (default)",
+        "percent": 100
+      }
+    },
+    {
+      "name": "dpi_light",
+      "direction": "read",
+      "command": "0x04",
+      "response": "20 12 49 29 01 00 01 00 04 75 99 03 60 17 00 03 00 00",
+      "parsed": {
+        "dpiLevel": 3
+      }
+    },
+    {
+      "name": "light_register",
+      "direction": "read",
+      "command": "0x10",
+      "response": "20 12 51 29 01 00 01 00 10 02 00 05 80 00",
+      "note": "not battery; overwritten by 0x90"
+    },
+    {
+      "name": "sensor",
+      "direction": "read",
+      "command": "0x01",
+      "response": "20 12 42 29 01 00 01 00 01 75 99 00 70 04 00 03 00 01"
+    },
+    {
+      "name": "report_rate_500",
+      "direction": "write",
+      "command": "0x82",
+      "request": "20 11 5D 29 01 00 01 00 82 14 30 03 00 00 32 01"
+    },
+    {
+      "name": "report_rate_1000",
+      "direction": "write",
+      "command": "0x82",
+      "request": "20 11 5D 29 01 00 01 00 82 14 30 03 00 00 64 01"
+    },
+    {
+      "name": "key_config",
+      "direction": "write",
+      "command": "0x88",
+      "request": "20 11 2B 29 01 00 01 00 88 04 01 01 7F 00 02 08 32 64 00 14 00 01 01 03"
+    },
+    {
+      "name": "light_brightness",
+      "direction": "write",
+      "command": "0x90",
+      "request": "20 11 3B 29 01 00 01 00 90 02 00 05 49 FF"
+    },
+    {
+      "name": "light_speed",
+      "direction": "write",
+      "command": "0x90",
+      "request": "20 11 5F 29 01 00 01 00 90 02 00 02 70 FF"
+    }
+  ]
+}
